@@ -1,7 +1,13 @@
-# Relay portfolio
+# Relay · AI Receptionist
 
-From this directory use Node 22 and run `npm ci`, `npm run build`, `npx playwright install chromium`, then `npm test`. Set BROWSER_PATH to use an installed Chromium instead. Run `npm run preview` to review the build locally. Tests serve the production bundle under /relay-demo/.
+[Open the demo](https://abuzadik.github.io/relay-demo/) · [Feature parity and limitations](PARITY.md)
 
-The React demo adapts Relay's workspace rail, dashboard and CSS. All records and prices are fictional. Use sample inputs only. Reset demo restores the browser fixture. Speech requires a local English synthesis voice and may fall back to text. The caller selects scripted prompts. No microphone, remote services, account, payment or backend is involved. Call history is a fixed sample independent of edits.
+Explore Willow & Pine’s workspace, test Ivy, qualify a lead, schedule a consultation, or switch Demo access to Super admin. The product tour includes plan comparisons. Reset demo restores the fictional records. Use sample inputs only. Edits stay in browser storage and cannot be shared across devices. Local speech is optional. No live providers, authentication, payments or backend are used.
 
-After preview approval, select GitHub Actions as the Pages source and manually run Relay portfolio on the default branch with the approval box checked. Only dist is uploaded. Set DEMO_URL to the deployed Pages URL with a trailing slash and run `npm test` to verify the public site.
+## Local preview
+
+Use Node 22. Run `npm ci`, `npm run build`, `npx playwright install chromium` and `npm test`. Set BROWSER_PATH for an installed Chromium binary. Run `npm run preview` to explore the production build. Tests serve it under /relay-demo/. Set DEMO_URL to the public URL with the trailing slash to test a deployment.
+
+## Deployment
+
+GitHub Pages uses GitHub Actions. Run Relay portfolio from the default branch with the approval box checked. The workflow builds, tests, publishes only dist and repeats the browser tests on the public site.

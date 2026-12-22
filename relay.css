@@ -1,360 +1,917 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans:
+    'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(0, 0%, 3.9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(0, 0%, 3.9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(0, 0%, 3.9%);
+  --primary: hsl(0, 0%, 9%);
+  --primary-foreground: hsl(0, 0%, 98%);
+  --secondary: hsl(0, 0%, 96.1%);
+  --secondary-foreground: hsl(0, 0%, 9%);
+  --muted: hsl(0, 0%, 96.1%);
+  --muted-foreground: hsl(0, 0%, 45.1%);
+  --accent: hsl(0, 0%, 96.1%);
+  --accent-foreground: hsl(0, 0%, 9%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(0, 0%, 92.8%);
+  --input: hsl(0, 0%, 89.8%);
+  --ring: hsl(0, 0%, 3.9%);
+  --chart-1: hsl(12, 76%, 61%);
+  --chart-2: hsl(173, 58%, 39%);
+  --chart-3: hsl(197, 37%, 24%);
+  --chart-4: hsl(43, 74%, 66%);
+  --chart-5: hsl(27, 87%, 67%);
+  --radius: 0.5rem;
+  --sidebar-background: hsl(0, 0%, 98%);
+  --sidebar-foreground: hsl(240, 5.3%, 30%);
+  --sidebar-primary: hsl(0, 0%, 10%);
+  --sidebar-primary-foreground: hsl(0, 0%, 98%);
+  --sidebar-accent: hsl(0, 0%, 94%);
+  --sidebar-accent-foreground: hsl(0, 0%, 30%);
+  --sidebar-border: hsl(0, 0%, 91%);
+  --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
+}
+
+.dark {
+  --background: hsl(0, 0%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --card: hsl(0, 0%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --popover: hsl(0, 0%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --primary: hsl(0, 0%, 98%);
+  --primary-foreground: hsl(0, 0%, 9%);
+  --secondary: hsl(0, 0%, 14.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --muted: hsl(0, 0%, 6.9%);
+  --muted-foreground: hsl(0, 0%, 63.9%);
+  --accent: hsl(0, 0%, 14.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(0, 0%, 14.9%);
+  --input: hsl(0, 0%, 14.9%);
+  --ring: hsl(0, 0%, 83.1%);
+  --chart-1: hsl(220, 70%, 50%);
+  --chart-2: hsl(160, 60%, 45%);
+  --chart-3: hsl(30, 80%, 55%);
+  --chart-4: hsl(280, 65%, 60%);
+  --chart-5: hsl(340, 75%, 55%);
+  --sidebar-background: hsl(0, 0%, 7%);
+  --sidebar-foreground: hsl(0, 0%, 80%);
+  --sidebar-primary: hsl(360, 100%, 100%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(0, 0%, 15.9%);
+  --sidebar-accent-foreground: hsl(240, 4.8%, 95.9%);
+  --sidebar-border: hsl(0, 0%, 15.9%);
+  --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
 .relay {
-    --accent: #136c57;
-    font-family:
-        Instrument Sans,
-        system-ui,
-        sans-serif;
+  --accent: #136c57;
+  font-family:
+    Instrument Sans,
+    system-ui,
+    sans-serif;
 }
 .relay button,
 .relay a {
-    cursor: pointer;
+  cursor: pointer;
 }
 .relay button:disabled {
-    opacity: 0.45;
-    cursor: default;
+  opacity: 0.45;
+  cursor: default;
 }
 .relay .action,
 .relay .soft {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 10px 16px;
-    border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 9px;
 }
 .relay .action {
-    background: #116953;
-    color: white;
+  background: #116953;
+  color: white;
 }
 .relay .action:hover {
-    background: #0b503f;
+  background: #0b503f;
 }
 .relay .soft {
-    border: 1px solid #88999855;
+  border: 1px solid #88999855;
 }
 .relay .soft:hover {
-    background: #829e941a;
+  background: #829e941a;
 }
 .relay input,
 .relay select,
 .relay textarea {
-    background: var(--background);
-    padding: 10px;
-    border: 1px solid #86918e66;
-    border-radius: 8px;
-    width: 100%;
-    font-size: 14px;
+  background: var(--background);
+  padding: 10px;
+  border: 1px solid #86918e66;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 14px;
 }
 .relay h1,
 .relay h2 {
-    font-weight: 600;
-    letter-spacing: -0.035em;
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
 .relay h2 {
-    font-size: 20px;
+  font-size: 20px;
 }
 .relay th,
 .relay td {
-    text-align: left;
-    padding: 14px 18px;
-    border-bottom: 1px solid #81968e26;
-    max-width: 320px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 1px solid #81968e26;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .relay th {
-    font-weight: 500;
-    background: #83988e0c;
-    text-transform: capitalize;
-    color: var(--muted-foreground);
+  font-weight: 500;
+  background: #83988e0c;
+  text-transform: capitalize;
+  color: var(--muted-foreground);
 }
 .relay .panel {
-    background: var(--background);
-    border: 1px solid #81968e36;
-    border-radius: 15px;
+  background: var(--background);
+  border: 1px solid #81968e36;
+  border-radius: 15px;
 }
 .auth-shell button {
-    cursor: pointer;
+  cursor: pointer;
 }
 .auth-shell h1,
 .auth-shell h2 {
-    letter-spacing: -0.04em;
-    font-weight: 600;
+  letter-spacing: -0.04em;
+  font-weight: 600;
 }
 
 /* Relay workspace */
 :root {
-    --foreground: #182925;
-    --muted: #eff4f2;
-    --muted-foreground: #52665f;
-    --border: #dce5e1;
-    --primary: #07684f;
-    --primary-foreground: #fff;
-    --paper: #f5f8f7;
-    --positive: #086349;
-    --tint: #def6eb;
+  --foreground: #182925;
+  --muted: #eff4f2;
+  --muted-foreground: #52665f;
+  --border: #dce5e1;
+  --primary: #07684f;
+  --primary-foreground: #fff;
+  --paper: #f5f8f7;
+  --positive: #086349;
+  --tint: #def6eb;
 }
 .dark {
-    color-scheme: dark;
-    --paper: #101716;
-    --background: #192220;
-    --foreground: #eaf5f1;
-    --border: #34423f;
-    --muted: #25332e;
-    --muted-foreground: #afc2bb;
-    --positive: #79e5bd;
-    --tint: #133e32;
+  color-scheme: dark;
+  --paper: #101716;
+  --background: #192220;
+  --foreground: #eaf5f1;
+  --border: #34423f;
+  --muted: #25332e;
+  --muted-foreground: #afc2bb;
+  --positive: #79e5bd;
+  --tint: #133e32;
 }
 body {
-    font-feature-settings: 'ss01';
-    -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
 }
 button:not(:disabled),
 summary {
-    cursor: pointer;
+  cursor: pointer;
 }
 :focus-visible {
-    outline: 3px solid #13aa83;
-    outline-offset: 3px;
+  outline: 3px solid #13aa83;
+  outline-offset: 3px;
 }
 .relay.desk,
 .market,
 .account,
 .auth-shell {
-    background: var(--paper);
-    color: var(--foreground);
+  background: var(--paper);
+  color: var(--foreground);
 }
 .relay {
-    font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums;
 }
 .relay .panel,
 .account main,
 .auth-shell .entry {
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: var(--background);
-    box-shadow: 0 2px 3px #052d2404;
-    min-width: 0;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  box-shadow: 0 2px 3px #052d2404;
+  min-width: 0;
 }
 .relay .panel h2,
 .desk h2 {
-    font-size: 17px;
-    letter-spacing: -0.025em;
+  font-size: 17px;
+  letter-spacing: -0.025em;
 }
 .desk h1 {
-    font-size: 26px;
-    letter-spacing: -0.04em;
-    font-weight: 650;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  font-weight: 650;
 }
 .relay .action,
 .relay .soft {
-    padding: 8px 13px;
-    min-height: 38px;
-    line-height: 1.35;
-    font-size: 13px;
-    border-radius: 8px;
+  padding: 8px 13px;
+  min-height: 38px;
+  line-height: 1.35;
+  font-size: 13px;
+  border-radius: 8px;
 }
 .relay .soft {
-    background: var(--background);
-    color: var(--foreground);
-    border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  border-color: var(--border);
 }
 .relay .soft:hover {
-    background: var(--muted);
+  background: var(--muted);
 }
 .relay .action {
-    background: #087456;
-    box-shadow: 0 1px 2px #06241b1c;
+  background: #087456;
+  box-shadow: 0 1px 2px #06241b1c;
 }
 .relay :is(input, select, textarea) {
-    min-width: 0;
-    min-height: 39px;
-    padding: 8px 11px;
-    line-height: 1.4;
-    color: var(--foreground);
-    font-weight: 400;
-    border-color: var(--border);
-    text-transform: none;
+  min-width: 0;
+  min-height: 39px;
+  padding: 8px 11px;
+  line-height: 1.4;
+  color: var(--foreground);
+  font-weight: 400;
+  border-color: var(--border);
+  text-transform: none;
 }
 .relay input:is([type='checkbox'], [type='radio']) {
-    width: 17px;
-    min-height: 0;
-    height: 17px;
-    vertical-align: middle;
-    accent-color: #087456;
+  width: 17px;
+  min-height: 0;
+  height: 17px;
+  vertical-align: middle;
+  accent-color: #087456;
 }
 .relay textarea {
-    min-height: 96px;
+  min-height: 96px;
 }
 .relay label {
-    font-weight: 550;
-    font-size: 13px;
+  font-weight: 550;
+  font-size: 13px;
 }
 .relay label > :is(input:not([type='checkbox']), select, textarea) {
-    margin-top: 5px;
+  margin-top: 5px;
 }
 .relay dialog {
-    color: var(--foreground);
-    background: var(--background);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: 0 20px 70px #03191330;
-    max-height: 90dvh;
-    overflow: auto;
-    overflow-wrap: anywhere;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 20px 70px #03191330;
+  max-height: 90dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
 }
 .relay dialog::backdrop {
-    background: #061a1680;
-    backdrop-filter: blur(3px);
+  background: #061a1680;
+  backdrop-filter: blur(3px);
 }
 body:has(dialog[open]) {
-    overflow: hidden;
+  overflow: hidden;
 }
 .relay dialog h2 {
-    font-size: 21px;
+  font-size: 21px;
 }
 .relay th,
 .relay td {
-    font-size: 13px;
-    padding: 13px 16px;
-    border-color: var(--border);
+  font-size: 13px;
+  padding: 13px 16px;
+  border-color: var(--border);
 }
 .relay th {
-    font-weight: 600;
-    font-size: 12px;
-    background: var(--paper);
+  font-weight: 600;
+  font-size: 12px;
+  background: var(--paper);
 }
 .relay tbody tr:hover {
-    background: var(--paper);
+  background: var(--paper);
 }
 .relay td .soft {
-    min-height: 31px;
-    padding: 5px 9px;
-    margin-right: 5px;
+  min-height: 31px;
+  padding: 5px 9px;
+  margin-right: 5px;
 }
 .rail {
-    background: #102521;
-    color: #c3d3cf;
-    width: 226px;
-    flex-shrink: 0;
-    height: 100dvh;
-    position: sticky;
-    top: 0;
-    overflow: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #36514a transparent;
+  background: #102521;
+  color: #c3d3cf;
+  width: 226px;
+  flex-shrink: 0;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #36514a transparent;
 }
 .brand,
 .rail button,
 .topbar,
 .topbar > button,
 .menu-row {
-    display: flex;
-    align-items: center;
-    gap: 11px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
 }
 .brand {
-    height: 66px;
-    padding: 0 20px;
-    font-size: 22px;
-    letter-spacing: -0.05em;
-    color: white;
+  height: 66px;
+  padding: 0 20px;
+  font-size: 22px;
+  letter-spacing: -0.05em;
+  color: white;
 }
 .brand > svg {
-    color: #61e7b1;
+  color: #61e7b1;
 }
 .brand button {
-    margin-left: auto;
-    padding: 6px;
+  margin-left: auto;
+  padding: 6px;
 }
 .rail nav {
-    padding: 0 12px 22px;
+  padding: 0 12px 22px;
 }
 .rail nav h2 {
-    font-weight: 600;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.13em;
-    color: #98b1aa;
-    margin: 21px 12px 7px;
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #98b1aa;
+  margin: 21px 12px 7px;
 }
 .rail nav button {
-    width: 100%;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 9px 12px;
-    border-radius: 8px;
-    margin: 2px 0;
-    white-space: nowrap;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 12px;
+  border-radius: 8px;
+  margin: 2px 0;
+  white-space: nowrap;
 }
 .rail nav button:hover,
 .rail .brand button:hover {
-    background: #ffffff0c;
-    color: white;
+  background: #ffffff0c;
+  color: white;
 }
 .rail nav button[aria-current] {
-    background: #21463d;
-    color: #f6fffc;
+  background: #21463d;
+  color: #f6fffc;
 }
 .rail nav button[aria-current] svg {
-    color: #66efbe;
+  color: #66efbe;
+}
+.rail.compact {
+  width: 68px;
+}
+.compact :is(h2, span, strong),
+.compact .brand > svg {
+  display: none;
+}
+.compact nav section + section {
+  border-top: 1px solid #ffffff20;
+  padding-top: 7px;
+  margin-top: 7px;
+}
+.topbar {
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+  height: 66px;
+  padding: 0 30px;
+  gap: 8px;
+}
+.topbar > button {
+  min-height: 36px;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 8px;
+}
+.topbar > button:hover,
+.menu-row:hover {
+  background: var(--muted);
+}
+.topbar .workspace-name {
+  min-width: 0;
+  font-weight: 600;
+  margin-right: auto;
+}
+.workspace-name svg {
+  flex-shrink: 0;
+}
+.topbar .quick {
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 13px;
+  background: var(--paper);
+  padding: 6px 10px;
+}
+.quick kbd {
+  font-size: 11px;
+  padding: 1px 5px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-left: 30px;
+}
+.topbar .avatar {
+  background: var(--tint);
+  color: var(--positive);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 36px;
+  flex: none;
+}
+.menu-row {
+  width: 100%;
+  justify-content: space-between;
+  padding: 9px;
+  font-size: 14px;
+  border-radius: 7px;
+  text-align: left;
+}
+.topbar .menu-row {
+  margin-top: 2px;
+}
+.environment,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 550;
+}
+.environment:before,
+.badge:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.environment,
+.badge:is([data-state='Demo'], [data-state='demo'], [data-state='Open'], [data-state='Sync required']) {
+  color: #8c4a09;
+  background: #fff1d7;
+}
+.badge:is([data-state='Failed'], [data-state='Missed'], [data-state='Suspended']) {
+  color: #9e3030;
+  background: #ffe9e8;
+}
+.badge:is(
+    [data-state='Active'],
+    [data-state='Synced'],
+    [data-state='Answered'],
+    [data-state='Enabled'],
+    [data-state='Published'],
+    [data-state='live'],
+    [data-state='Ready']
+  ) {
+  color: var(--positive);
+  background: var(--tint);
 }
 .metric svg {
-    float: right;
-    color: var(--positive);
+  float: right;
+  color: var(--positive);
 }
 .metric strong {
-    font-size: 27px;
-    letter-spacing: -0.04em;
-    font-weight: 600;
+  font-size: 27px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
 }
 .activity {
-    background: repeating-linear-gradient(to top, transparent 0 35px, var(--border) 35px 36px);
+  background: repeating-linear-gradient(to top, transparent 0 35px, var(--border) 35px 36px);
 }
 .activity button {
-    color: var(--muted-foreground);
-    font-weight: 550;
+  color: var(--muted-foreground);
+  font-weight: 550;
 }
 .filters label {
-    width: 170px;
+  width: 170px;
+}
+.desk article,
+.desk details,
+.desk p {
+  overflow-wrap: anywhere;
+}
+.desk article > svg {
+  color: var(--positive);
+}
+.desk article[draggable='true'] {
+  border-radius: 10px;
+  border-left: 3px solid #52b897;
+}
+.desk summary {
+  font-weight: 550;
+}
+.desk summary:hover {
+  color: var(--positive);
+}
+.desk [role='alert']:not(:empty) {
+  color: #b12827;
+  background: #fff1ed;
+  padding: 10px;
+  border-radius: 8px;
+}
+.desk [role='status'].soft {
+  background: var(--tint);
+  color: var(--positive);
+}
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 14px;
+  padding: 0 18px 18px;
+}
+.agent-grid article {
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  max-width: 650px;
+}
+.agent-grid .voice-controls {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.agent-grid .voice-controls span {
+  color: var(--muted-foreground);
+}
+.call-stage {
+  background: #102d27;
+  color: white;
+  border-radius: 14px;
+  text-align: center;
+  padding: 22px;
+}
+.call-stage i {
+  width: 4px;
+  background: #63ecb4;
+  border-radius: 10px;
+  transition: height 0.12s;
+}
+@media (max-width: 1060px) {
+  .quick span,
+  .quick kbd {
+    display: none;
+  }
+  .topbar .quick {
+    border: 0;
+    background: none;
+  }
+  .topbar {
+    padding: 0 14px;
+  }
+  .rail {
+    width: 205px;
+  }
 }
 @media (max-width: 767px) {
-    .rail,
-    .rail.compact {
-        position: static;
-        width: 100%;
-        height: auto;
-        display: flex;
-        align-items: center;
-        padding: 6px;
-        gap: 4px;
-    }
-    .rail .brand {
-        height: 40px;
-        padding: 0 4px;
-    }
-    .rail .brand strong,
-    .rail .brand > svg,
-    .rail nav h2 {
-        display: none;
-    }
-    .rail nav,
-    .rail nav section {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        overflow-x: auto;
-        padding: 0;
-        scrollbar-width: none;
-    }
-    .rail nav section {
-        flex: none;
-    }
-    .rail nav button {
-        width: auto;
-        min-height: 40px;
-    }
+  .rail,
+  .rail.compact {
+    position: static;
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    gap: 4px;
+  }
+  .rail .brand {
+    height: 40px;
+    padding: 0 4px;
+  }
+  .rail .brand strong,
+  .rail .brand > svg,
+  .rail nav h2 {
+    display: none;
+  }
+  .rail nav,
+  .rail nav section {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 0;
+    scrollbar-width: none;
+  }
+  .rail nav section {
+    flex: none;
+  }
+  .rail nav button {
+    width: auto;
+    min-height: 40px;
+  }
+  .compact nav section + section {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .topbar {
+    height: 56px;
+    gap: 2px;
+    padding: 0 10px;
+  }
+  .topbar .environment {
+    display: none;
+  }
+  .topbar .workspace-name {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .desk h1 {
+    font-size: 22px;
+  }
+  .desk .metric {
+    padding: 13px;
+    font-size: 12px;
+  }
+  .metric svg {
+    display: none;
+  }
+  .metric strong {
+    font-size: 23px;
+  }
+  .filters label {
+    width: calc(50% - 7px);
+  }
+  .desk .panel.p-6,
+  .desk .panel.p-5 {
+    padding: 16px;
+  }
+  .relay dialog {
+    padding: 18px;
+  }
+  .relay :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .desk .activity button {
+    font-size: 10px;
+  }
+  .desk .panel .flex.flex-wrap > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  .rail,
+  .topbar {
+    display: none;
+  }
+}
+.market .playing i {
+  animation: wave 0.75s ease-in-out infinite alternate;
+}
+@keyframes wave {
+  from {
+    transform: scaleY(0.26);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.market a.action {
+  padding: 11px 18px;
+}
+.market header a:hover:not(.action) {
+  color: var(--positive);
+}
+.auth-shell .entry input {
+  border-color: var(--border);
+  background: var(--paper);
+}
+.account [data-slot='button'] {
+  border-radius: 8px;
+}
+.account .bg-muted {
+  color: var(--positive);
+  background: var(--tint);
+}
+@media (max-width: 480px) {
+  .market header .action {
+    padding: 9px;
+  }
+  .market header strong {
+    font-size: 20px;
+  }
+  .market main {
+    padding-inline: 16px;
+  }
+  .account main {
+    overflow-wrap: anywhere;
+  }
+}
+.market main > section {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .market #pricing {
+    grid-template-columns: none;
+  }
+}
+@media (min-width: 768px) {
+  .market #features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .market main > section:first-child {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+.market main > section > * {
+  min-width: 0;
+}
+.market main h1 {
+  overflow-wrap: anywhere;
+}
+.relay .badge[data-state='Review'] {
+  color: #8c4a09;
+  background: #fff1d7;
+}
+.relay .badge[data-state='Connected'] {
+  background: var(--tint);
+  color: var(--positive);
+}
+.desk .records th button:hover {
+  color: var(--positive);
+}
+@media (max-width: 640px) {
+  .desk .table-tools {
+    padding: 14px;
+    gap: 10px;
+  }
+  .table-tools h2 {
+    flex-basis: 100%;
+  }
+  .table-tools > div {
+    flex: 1;
+  }
+  .desk table.records,
+  .desk .records tbody {
+    display: block;
+    width: 100%;
+  }
+  .desk .records thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .desk .records thead:focus-within {
+    position: static;
+    clip-path: none;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: auto;
+  }
+  .desk .records tr {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    gap: 6px;
+  }
+  .desk .records td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 0;
+    max-width: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: right;
+    border: none;
+  }
+  .desk .records td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted-foreground);
+    font-size: 12px;
+    text-transform: capitalize;
+    flex: none;
+  }
+  .desk .records td.row-actions {
+    order: 2;
+    justify-content: flex-end;
+    padding-top: 6px;
+  }
+  .desk .records .row-actions .soft {
+    min-height: 36px;
+  }
+  .desk .filters button {
+    width: 100%;
+  }
 }
